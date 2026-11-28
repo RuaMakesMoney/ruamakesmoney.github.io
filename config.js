@@ -14,11 +14,11 @@
  */
 
 const TIKTOK_CONFIG = {
-  // TODO: TikTok app client key, from the Developer Portal (My Apps > your app).
-  // Example format: "awxxxxxxxxxxxxxxxx". Leave empty until the app exists.
-  client_key: "",
+  // TikTok app client key, from the Developer Portal (My Apps > RuaMakesMoney).
+  // App ID 7713051434862675975, created 2026-11-28. Client key is public (not a secret).
+  client_key: "aw68lk4n39c03vdb",
 
-  // TODO: redirect URI registered for the app in the Developer Portal.
+  // Redirect URI registered for the app in the Developer Portal (Login Kit).
   // Must match EXACTLY, including the path.
   redirect_uri: "https://ruamakesmoney.github.io/oauth/callback",
 
