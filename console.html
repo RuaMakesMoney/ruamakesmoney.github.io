@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publishing Console — RuaMakesMoney</title>
+  <meta name="description" content="RuaMakesMoney Publishing Console: prepare, preview, review and publish the channel's own short-form videos to TikTok.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="icon.png" type="image/png">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">$</span> RuaMakesMoney</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="console.html" class="active">Publishing Console</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Publishing Console</h1>
+    <p class="lead">Prepare, preview, review, and publish RuaMakesMoney's own short-form videos to TikTok. The creator reviews and approves every post — nothing is published without the creator's express consent on this page.</p>
+
+    <div class="console-panel">
+      <h2>1. Environment &amp; connection</h2>
+      <p>
+        <strong>Mode:</strong>
+        <span id="envBadge" class="yellow">SANDBOX — test environment</span>
+        <span class="muted small" id="envNote"></span>
+      </p>
+      <p id="setupStatus" class="muted">Checking configuration…</p>
+      <div id="connectArea">
+        <button class="btn" id="connectBtn" type="button">Connect TikTok account</button>
+        <p class="field-note">You will be taken to TikTok to authorize the RuaMakesMoney app. The app only requests <code>user.info.basic</code>, <code>video.upload</code> and <code>video.publish</code>. Your TikTok password is never entered here and is never seen by this site.</p>
+      </div>
+      <div id="creatorArea" hidden>
+        <h3>Connected creator</h3>
+        <p><strong>Nickname:</strong> <span id="creatorNickname">—</span></p>
+        <p><strong>Username:</strong> <span id="creatorUsername">—</span></p>
+        <p><strong>Open ID:</strong> <code id="creatorOpenId">—</code></p>
+        <p class="muted small">This account is the account the video will be posted to. Check it before you publish.</p>
+        <button class="btn secondary" id="disconnectBtn" type="button">Disconnect</button>
+      </div>
+      <div id="tokenArea" hidden>
+        <h3>Authorization code received</h3>
+        <p>The authorization code below must be exchanged for an access token on the server side, because the exchange requires the app's <code>client_secret</code>, which must never appear in a browser or in this repository.</p>
+        <p><strong>Code:</strong> <code id="authCodeDisplay">—</code></p>
+        <p id="exchangeStatus" class="muted">No token-exchange endpoint is configured yet (see <code>config.js</code>). Paste an access token below to continue testing, or configure the endpoint first.</p>
+        <label for="accessTokenInput">Access token (session only — stored in this browser tab, never saved)</label>
+        <input type="text" id="accessTokenInput" placeholder="act.… (paste an access token)" autocomplete="off">
+        <p><button class="btn" id="useTokenBtn" type="button">Use this access token</button></p>
+      </div>
+    </div>
+
+    <div class="console-panel">
+      <h2>2. Choose how to post</h2>
+      <div class="mode-switch" role="group" aria-label="Posting mode">
+        <button type="button" class="mode-btn selected" id="modeDirect" aria-pressed="true">
+          <strong>Direct Post</strong>
+          <span>Publishes straight to the TikTok profile. Requires the Content Posting API audit approval. Privacy is chosen by the creator below.</span>
+        </button>
+        <button type="button" class="mode-btn" id="modeInbox" aria-pressed="false">
+          <strong>Upload to Inbox (draft)</strong>
+          <span>Audit-free fallback. Sends the video to the creator's TikTok inbox as a draft; the creator opens the TikTok app and taps once to publish it publicly.</span>
+        </button>
+      </div>
+      <p id="modeNote" class="muted small"></p>
+    </div>
+
+    <div class="console-panel">
+      <h2>3. Video</h2>
+      <label for="videoFile">Select a video file</label>
+      <input type="file" id="videoFile" accept="video/mp4,video/webm,video/quicktime">
+      <p class="field-note">MP4 (recommended), WebM or MOV. H.264 video, up to 4 GB, 360–4096 px per side, 23–60 FPS, up to 10 minutes. No watermark, logo, or promotional overlay may be added to the video frame.</p>
+      <div id="previewArea" hidden>
+        <label>Preview</label>
+        <video id="videoPreview" controls preload="metadata" style="width:100%;max-width:360px;background:#000;border-radius:8px;"></video>
+        <p class="field-note" id="videoMeta"></p>
+      </div>
+      <label for="videoUrl">Or post from a public video URL (PULL_FROM_URL)</label>
+      <input type="url" id="videoUrl" placeholder="https://…/video.mp4">
+      <p class="field-note">The URL must be HTTPS with no redirects, and its domain/prefix must be verified in the TikTok Developer Portal under Manage URL properties.</p>
+    </div>
+
+    <div class="console-panel">
+      <h2>4. Title, privacy &amp; interactions</h2>
+      <label for="postTitle">Title (editable)</label>
+      <textarea id="postTitle" maxlength="2200" placeholder="Write the video title…"></textarea>
+      <p class="field-note"><span id="titleCount">0</span> / 2200 characters. Hashtags go here, in the title — TikTok titles include hashtags.</p>
+
+      <label for="privacySelect">Privacy level</label>
+      <select id="privacySelect">
+        <option value="" selected>— Select privacy level —</option>
+      </select>
+      <p class="field-note">No privacy level is pre-selected. The options above come from the connected creator's account (<code>creator_info.privacy_level_options</code>). You must choose one before publishing.</p>
+
+      <div class="check-row">
+        <input type="checkbox" id="disableComment">
+        <label for="disableComment">Disable comments on this video</label>
+      </div>
+      <div class="check-row">
+        <input type="checkbox" id="disableDuet">
+        <label for="disableDuet">Disable Duet on this video</label>
+      </div>
+      <div class="check-row">
+        <input type="checkbox" id="disableStitch">
+        <label for="disableStitch">Disable Stitch on this video</label>
+      </div>
+      <p class="field-note">All three are <strong>off by default</strong> — comments, Duet and Stitch stay enabled unless you tick a box. If the creator has disabled any of these in their TikTok settings, the matching box here is disabled too.</p>
+    </div>
+
+    <div class="console-panel">
+      <h2>5. Commercial content disclosure</h2>
+      <div class="check-row">
+        <input type="checkbox" id="commercialToggle">
+        <label for="commercialToggle">This video contains commercial content</label>
+      </div>
+      <p class="field-note">Off by default. Turn it on only if the video promotes a brand, product, or service.</p>
+      <div id="commercialOptions" hidden>
+        <div class="check-row">
+          <input type="radio" name="commercialType" id="commercialOwn" value="own">
+          <label for="commercialOwn"><strong>Your brand</strong> — the video will be labelled “Promotional content”.</label>
+        </div>
+        <div class="check-row">
+          <input type="radio" name="commercialType" id="commercialBranded" value="branded">
+          <label for="commercialBranded"><strong>Branded content</strong> — the video will be labelled “Paid partnership”.</label>
+        </div>
+        <p class="field-note">You must pick one of the two options above before the Publish button becomes available. Branded content cannot be posted as private.</p>
+      </div>
+    </div>
+
+    <div class="console-panel">
+      <h2>6. Review &amp; publish</h2>
+      <div id="reviewSummary" class="status-box">Nothing to review yet. Connect the TikTok account, pick a video, and fill in the title and privacy level.</div>
+      <p class="consent-line">By posting, you agree to TikTok's Music Usage Confirmation<span id="brandedConsent" hidden> and TikTok's Branded Content Policy</span></p>
+      <p><button class="btn" id="publishBtn" type="button" disabled>Publish</button>
+      <span class="muted small" id="publishHint">Connect the TikTok account and complete sections 2–5 to enable publishing.</span></p>
+      <div id="progressArea" hidden>
+        <h3>Upload progress</h3>
+        <div class="status-box" id="progressLog">Waiting…</div>
+      </div>
+      <div id="resultArea" hidden>
+        <h3>Result</h3>
+        <div class="status-box" id="resultLog"></div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <h3>What this console does not do</h3>
+      <p>It never posts without the creator clicking Publish on this page. It never adds a watermark, logo, or promotional overlay to a video. It never copies or re-uploads anyone else's content — only the channel's own original videos. Access tokens live only in this browser tab (session storage) and are cleared when the tab closes; the app's <code>client_secret</code> is never in this site's code.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="console.html">Publishing Console</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <p>© 2026 RuaMakesMoney. All rights reserved. Contact: <a href="mailto:operahouse.metro.1@gmail.com">operahouse.metro.1@gmail.com</a></p>
+      <p class="small">This video content is for education and entertainment purposes only and is not financial advice. Results vary.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="console.js"></script>
+</body>
+</html>

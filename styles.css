@@ -1,0 +1,285 @@
+/* RuaMakesMoney — shared stylesheet
+   Brand: dark navy #0F1B2D, green #00C853, white text.
+   Static site for GitHub Pages. No build step. */
+
+:root {
+  --navy: #0F1B2D;
+  --navy-2: #16283F;
+  --navy-3: #1E3552;
+  --green: #00C853;
+  --green-dark: #00A844;
+  --text: #F2F5F8;
+  --muted: #A9B8C6;
+  --yellow: #FFC107;
+  --red: #FF5252;
+  --border: #2A4258;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Header / nav (visible on every page, no menu to open) ---------- */
+.site-header {
+  background: var(--navy-2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--text);
+  letter-spacing: 0.2px;
+}
+.brand:hover { text-decoration: none; }
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--green);
+  color: #06130A;
+  font-size: 22px;
+  font-weight: 900;
+}
+.main-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-left: auto;
+}
+.main-nav a {
+  color: var(--text);
+  font-weight: 600;
+  padding: 6px 2px;
+}
+.main-nav a.active { color: var(--green); border-bottom: 2px solid var(--green); }
+.main-nav a:hover { color: var(--green); text-decoration: none; }
+
+/* ---------- Layout ---------- */
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+h1 { font-size: 34px; line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: 24px; margin: 36px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+h3 { font-size: 19px; margin: 24px 0 8px; }
+p { margin: 0 0 14px; }
+.lead { font-size: 18px; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.green { color: var(--green); }
+.yellow { color: var(--yellow); }
+.red { color: var(--red); }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: var(--navy-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 28px;
+}
+.hero .tagline {
+  color: var(--green);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+/* ---------- Cards / steps ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+.card {
+  background: var(--navy-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.card h3 { margin-top: 0; }
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #06130A;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--green);
+  color: #06130A;
+  font-weight: 700;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+.btn:hover { background: var(--green-dark); text-decoration: none; }
+.btn.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn.secondary:hover { border-color: var(--green); color: var(--green); }
+.btn.danger { background: var(--red); color: #fff; }
+.btn:disabled {
+  background: #33475C;
+  color: #7E93A6;
+  cursor: not-allowed;
+}
+
+/* ---------- Forms ---------- */
+label { display: block; font-weight: 600; margin: 14px 0 4px; }
+input[type="text"], input[type="url"], textarea, select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--navy-3);
+  color: var(--text);
+  font-size: 15px;
+}
+input[type="text"]:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--green);
+  outline-offset: 0;
+}
+textarea { min-height: 90px; resize: vertical; }
+.field-note { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 10px 0;
+}
+.check-row input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--green); }
+.check-row label { margin: 0; font-weight: 400; }
+
+/* ---------- Console ---------- */
+.console-panel {
+  background: var(--navy-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.console-panel h2 { margin-top: 0; border-bottom: none; padding-bottom: 0; }
+.mode-switch {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.mode-btn {
+  flex: 1;
+  min-width: 220px;
+  text-align: left;
+  background: var(--navy-3);
+  color: var(--text);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.mode-btn.selected { border-color: var(--green); }
+.mode-btn strong { display: block; font-size: 16px; }
+.mode-btn span { color: var(--muted); font-size: 13px; }
+.status-box {
+  background: #0A1622;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 60px;
+}
+.consent-line {
+  background: var(--navy-3);
+  border-left: 4px solid var(--yellow);
+  padding: 12px 16px;
+  margin: 16px 0;
+  font-size: 15px;
+}
+.callout {
+  background: var(--navy-2);
+  border-left: 4px solid var(--green);
+  padding: 14px 18px;
+  margin: 18px 0;
+  border-radius: 0 8px 8px 0;
+}
+.callout.warn { border-left-color: var(--yellow); }
+.callout h3 { margin-top: 0; }
+
+/* ---------- Footer (Privacy + Terms visible on every page, no menu) ---------- */
+.site-footer {
+  background: var(--navy-2);
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+.footer-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px 32px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-bottom: 12px;
+}
+.footer-links a { color: var(--text); font-weight: 600; }
+.footer-links a:hover { color: var(--green); }
+
+code { background: var(--navy-3); padding: 1px 6px; border-radius: 4px; font-size: 14px; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 27px; }
+  .hero { padding: 20px; }
+  .main-nav { margin-left: 0; }
+}
