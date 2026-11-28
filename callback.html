@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connecting your TikTok account… — RuaMakesMoney</title>
+  <meta name="description" content="TikTok authorization callback for the RuaMakesMoney Publishing Console.">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../icon.png" type="image/png">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark">$</span> RuaMakesMoney</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="../index.html">Home</a>
+        <a href="../console.html">Publishing Console</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Connecting your TikTok account…</h1>
+    <p class="lead">This page receives the authorization code from TikTok and hands it back to the Publishing Console.</p>
+
+    <div id="callbackOk" class="console-panel" hidden>
+      <h2>Authorization code received</h2>
+      <p>TikTok has authorized the RuaMakesMoney app. The code below must be exchanged for an access token on the server side, because the exchange requires the app's <code>client_secret</code>, which must never appear in a browser.</p>
+      <p><strong>Code:</strong> <code id="authCode">—</code></p>
+      <p><strong>State:</strong> <code id="authState">—</code></p>
+      <p><a class="btn" id="backToConsole" href="../console.html">Back to the Publishing Console</a></p>
+      <p class="muted small">The console will pick the code up automatically and either exchange it (if a token-exchange endpoint is configured in <code>config.js</code>) or ask you to paste an access token.</p>
+    </div>
+
+    <div id="callbackError" class="console-panel" hidden>
+      <h2>Authorization did not complete</h2>
+      <p id="errorText">TikTok did not return an authorization code.</p>
+      <p><a class="btn" href="../console.html">Back to the Publishing Console</a></p>
+    </div>
+
+    <div id="callbackWaiting" class="console-panel">
+      <h2>Waiting for TikTok…</h2>
+      <p class="muted">If you arrived here without authorizing on TikTok first, use the button below.</p>
+      <p><a class="btn secondary" href="../console.html">Back to the Publishing Console</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../index.html">Home</a>
+        <a href="../console.html">Publishing Console</a>
+        <a href="../privacy.html">Privacy Policy</a>
+        <a href="../terms.html">Terms of Service</a>
+        <a href="../contact.html">Contact</a>
+      </nav>
+      <p>© 2026 RuaMakesMoney. All rights reserved. Contact: <a href="mailto:operahouse.metro.1@gmail.com">operahouse.metro.1@gmail.com</a></p>
+      <p class="small">This video content is for education and entertainment purposes only and is not financial advice. Results vary.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get("code");
+      var error = params.get("error");
+      var state = params.get("state") || "";
+      document.getElementById("callbackWaiting").hidden = true;
+      if (code) {
+        document.getElementById("authCode").textContent = code;
+        document.getElementById("authState").textContent = state;
+        document.getElementById("callbackOk").hidden = false;
+        var back = document.getElementById("backToConsole");
+        back.href = "../console.html?code=" + encodeURIComponent(code) + "&state=" + encodeURIComponent(state);
+        // Hand the code straight back to the console.
+        window.location.replace(back.href);
+      } else {
+        document.getElementById("callbackError").hidden = false;
+        if (error) {
+          document.getElementById("errorText").textContent =
+            "TikTok returned an error: " + error + (params.get("error_description") ? " — " + params.get("error_description") : "") +
+            ". No account was connected and nothing was posted.";
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
